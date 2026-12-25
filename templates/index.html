@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resume Evaluator</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><main>
+<h1>See your resume the way a recruiter will</h1>
+<p>Upload it, add a job description if you have one, and get scores and fixes.</p>
+{% for m in get_flashed_messages() %}<div class="alert" role="alert">{{ m }}</div>{% endfor %}
+<form id="form" action="/analyze" method="post" enctype="multipart/form-data">
+  <label id="drop"><input type="file" name="resume" id="file" accept=".pdf,.docx" required>
+    <strong id="fname">Drop your resume here or tap to choose</strong><span>PDF or DOCX, up to 5 MB</span></label>
+  <label for="jd">Job description (optional)</label>
+  <textarea id="jd" name="jd" rows="6" placeholder="Paste the job post here"></textarea>
+  <button id="go">Analyze resume</button>
+  <small>With a Gemini key set, resume text is sent to Google for analysis.</small>
+</form>
+<section><h2>Recent reports</h2>
+{% for r in history %}<a class="row" href="/result/{{ r.id }}"><span>{{ r.name }}<small>{{ r.date }}</small></span><b>{{ r.overall_score }}</b></a>
+{% else %}<p>Your last 5 analyses will appear here.</p>{% endfor %}
+</section></main><script src="{{ url_for('static', filename='script.js') }}"></script></body></html>

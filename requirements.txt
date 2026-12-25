@@ -1,0 +1,7 @@
+Flask==3.0.3
+google-generativeai==0.8.5
+langchain-core==0.3.72
+PyMuPDF==1.26.3
+python-docx==1.1.2
+python-dotenv==1.0.1
+gunicorn==23.0.0
